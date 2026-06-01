@@ -36,6 +36,20 @@ For best understanding, a general knowledge of BI and its terminology is require
 Basic understanding of databases and SQL is preferred, but not compulsory for this
 book.
 
+## Extracted `.qvw` sidecars (`*.extracted.md`)
+
+The `.qvw` workbooks are proprietary QlikView binaries and are not directly readable or searchable in git. To make each app's structure browsable and indexable, every `.qvw` has a companion Markdown sidecar next to it named `<same-name>.extracted.md` (e.g. `Chapter11/Solution_Chapter 11_Airline Operations.extracted.md`).
+
+Each sidecar mirrors the human-readable data-model and layout XML embedded in the binary, organized into sections:
+
+* **Data Sources (lineage)** — every source the app loads from (QVD, CSV, Excel, MS Access/OLEDB, `INLINE`, `AUTOGENERATE`, `RESIDENT`), including any embedded `LOAD`/`SQL` fragments.
+* **Tables** — each table with field/key counts, row counts, and an inferred role (fact / dimension / system).
+* **Key fields** and **Fields by table** — the link fields and the full field list per table.
+* **Variables** — user/expression variables (KPI formulas) plus reserved/config variables.
+* **Chart objects & expressions** — each chart's caption, type, dimensions, and exact expression text.
+
+Note: a QlikView 11 `.qvw` does not store the full reload script as one plaintext block, so the sidecar reconstructs content from the embedded data-model, lineage, variables, and chart expressions rather than reproducing the original script verbatim. The sidecars are generated artifacts — the `.qvw` files remain the source of truth.
+
 ## Related Products
 * [QlikView for Developers Cookbook](https://www.packtpub.com/big-data-and-business-intelligence/qlikview-developers-cookbook?utm_source=github&utm_medium=repository&utm_campaign=9781782179733)
 
