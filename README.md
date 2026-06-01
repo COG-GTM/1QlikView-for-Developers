@@ -36,6 +36,9 @@ For best understanding, a general knowledge of BI and its terminology is require
 Basic understanding of databases and SQL is preferred, but not compulsory for this
 book.
 
+## Text sidecars for the `.qvw` applications
+Each QlikView application in this repo is a large binary `.qvw` file (tens of MB), which code search tools and indexers skip. To make their contents searchable and reviewable without opening QlikView Desktop, every `*.qvw` has a companion `*.extracted.md` sidecar alongside it (e.g. `Chapter11/Solution_Chapter 11_Airline Operations.extracted.md`). Each sidecar surfaces the application's embedded **data sources**, **ETL / load statements**, **variable & KPI expressions**, and **sheet list**. The sidecars are auto-generated reference material; the `.qvw` remains the source of truth — open it in QlikView Desktop for the full application.
+
 ## Related Products
 * [QlikView for Developers Cookbook](https://www.packtpub.com/big-data-and-business-intelligence/qlikview-developers-cookbook?utm_source=github&utm_medium=repository&utm_campaign=9781782179733)
 
