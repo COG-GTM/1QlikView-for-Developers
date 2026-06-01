@@ -1,0 +1,24 @@
+/// Dimension (8 rows). QlikView source: Carrier Groups.qvd.
+table 'Carrier Groups'
+
+	column '%Carrier Group ID'
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Carrier Group ID
+
+	column 'Carrier Group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Carrier Group
+
+	partition 'Carrier Groups' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SourceFolder & "\carrier_groups.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"%Carrier Group ID", Int64.Type}})
+				in
+				    Typed

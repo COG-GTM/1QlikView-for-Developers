@@ -1,0 +1,40 @@
+/// Time dimension. QlikView built this with AUTOGENERATE (Period 1..36 month index
+/// over 3 years). Staged here to master_calendar.csv; could alternatively be a DAX
+/// calculated table. Period is a month index, not a date, so it is not marked as a Date table.
+table 'Master Calendar'
+
+	column Period
+		dataType: int64
+		isKey
+		summarizeBy: none
+		sourceColumn: Period
+
+	column Year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column 'Year - Month'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year - Month
+
+	column Quarter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	partition 'Master Calendar' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SourceFolder & "\master_calendar.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Period", Int64.Type}, {"Year", Int64.Type}})
+				in
+				    Typed

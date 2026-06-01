@@ -1,0 +1,380 @@
+/// Fact table (~1,258,763 rows). Migrated from QlikView "Main Data" (Flight Data.qvd
+/// + employee FTE data). Measure columns are additive; %-prefixed columns are hidden
+/// surrogate keys used for relationships.
+table 'Main Data'
+
+	column '# Departures Scheduled'
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: # Departures Scheduled
+
+	column '# Departures Performed'
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: # Departures Performed
+
+	column '# Payload'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: # Payload
+
+	column Distance
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: Distance
+
+	column '# Available Seats'
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: # Available Seats
+
+	column '# Transported Passengers'
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: # Transported Passengers
+
+	column '# Transported Freight'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: # Transported Freight
+
+	column '# Transported Mail'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: # Transported Mail
+
+	column '# Ramp-To-Ramp Time'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: # Ramp-To-Ramp Time
+
+	column '# Air Time'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: # Air Time
+
+	column 'Unique Carrier'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Unique Carrier
+
+	column 'Carrier Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Carrier Code
+
+	column 'Carrier Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Carrier Name
+
+	column 'Origin Airport Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Origin Airport Code
+
+	column 'Origin City'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Origin City
+
+	column 'Origin State Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Origin State Code
+
+	column 'Origin State FIPS'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Origin State FIPS
+
+	column 'Origin State'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Origin State
+
+	column 'Origin Country Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Origin Country Code
+
+	column 'Origin Country'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Origin Country
+
+	column 'Destination Airport Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Destination Airport Code
+
+	column 'Destination City'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Destination City
+
+	column 'Destination State Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Destination State Code
+
+	column 'Destination State FIPS'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Destination State FIPS
+
+	column 'Destination State'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Destination State
+
+	column 'Destination Country Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Destination Country Code
+
+	column 'Destination Country'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Destination Country
+
+	column Period
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Period
+
+	column 'From - To Airport Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: From - To Airport Code
+
+	column 'From - To Airport ID'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: From - To Airport ID
+
+	column 'From - To City'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: From - To City
+
+	column 'From - To State Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: From - To State Code
+
+	column 'From - To State'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: From - To State
+
+	column '# Full Time Employees'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: # Full Time Employees
+
+	column '# Part Time Employees'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: # Part Time Employees
+
+	column '# Total Employees'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: # Total Employees
+
+	column '# Equivalent FTEs'
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: # Equivalent FTEs
+
+	column '%Airline ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Airline ID
+
+	column '%Carrier Group ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Carrier Group ID
+
+	column '%Region Code'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Region Code
+
+	column '%Origin Airport ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Origin Airport ID
+
+	column '%Origin Airport Market ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Origin Airport Market ID
+
+	column '%Destination Airport ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Destination Airport ID
+
+	column '%Destination Airport Market ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Destination Airport Market ID
+
+	column '%Aircraft Type ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Aircraft Type ID
+
+	column '%Distance Group ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Distance Group ID
+
+	column '%Datasource ID'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Datasource ID
+
+	/// ----- Base measures (QlikView Sum() expressions) -----
+
+	measure 'Departures Performed' = SUM('Main Data'[# Departures Performed])
+		formatString: #,0
+
+	measure 'Departures Scheduled' = SUM('Main Data'[# Departures Scheduled])
+		formatString: #,0
+
+	measure 'Transported Passengers' = SUM('Main Data'[# Transported Passengers])
+		formatString: #,0
+
+	measure 'Transported Freight' = SUM('Main Data'[# Transported Freight])
+		formatString: #,0
+
+	measure 'Transported Mail' = SUM('Main Data'[# Transported Mail])
+		formatString: #,0
+
+	measure 'Available Seats' = SUM('Main Data'[# Available Seats])
+		formatString: #,0
+
+	/// ----- KPI measures (QlikView eXxx variables -> DAX) -----
+
+	/// eLoadFactor = Sum([# Transported Passengers]) / Sum([# Available Seats])
+	measure 'Load Factor %' = DIVIDE(SUM('Main Data'[# Transported Passengers]), SUM('Main Data'[# Available Seats]))
+		formatString: 0.0%
+
+	/// ePerformedVsScheduled
+	measure 'Performed vs Scheduled' = DIVIDE(SUM('Main Data'[# Departures Performed]), SUM('Main Data'[# Departures Scheduled]))
+		formatString: 0.0%
+
+	/// eAirTime = Sum([# Air Time]) / Sum([# Ramp-To-Ramp Time])
+	measure 'Air Time %' = DIVIDE(SUM('Main Data'[# Air Time]), SUM('Main Data'[# Ramp-To-Ramp Time]))
+		formatString: 0.0%
+
+	/// eEnplanedPassengers = Sum([# Transported Passengers]) / 1000000
+	measure 'Enplaned Passengers (M)' = DIVIDE(SUM('Main Data'[# Transported Passengers]), 1000000)
+		formatString: #,0.00
+
+	/// eAvailableSeats = Sum([# Available Seats]) / 1000000
+	measure 'Available Seats (M)' = DIVIDE(SUM('Main Data'[# Available Seats]), 1000000)
+		formatString: #,0.00
+
+	/// eDeparturesPerformed = Sum([# Departures Performed]) / 1000
+	measure 'Departures Performed (K)' = DIVIDE(SUM('Main Data'[# Departures Performed]), 1000)
+		formatString: #,0.00
+
+	/// eRevenuePassengerMiles = Sum([# Transported Passengers] * Distance) / 1000000
+	measure 'Revenue Passenger Miles (M)' = DIVIDE(SUMX('Main Data', 'Main Data'[# Transported Passengers] * 'Main Data'[Distance]), 1000000)
+		formatString: #,0.00
+
+	/// eAvailableSeatMiles = Sum([# Available Seats] * Distance) / 1000000
+	measure 'Available Seat Miles (M)' = DIVIDE(SUMX('Main Data', 'Main Data'[# Available Seats] * 'Main Data'[Distance]), 1000000)
+		formatString: #,0.00
+
+	/// eFTEs = Sum([# Equivalent FTEs])
+	measure 'FTEs' = SUM('Main Data'[# Equivalent FTEs])
+		formatString: #,0
+
+	/// vTotalFTEs = grand-total FTEs (ignores filters), used by CH43
+	measure 'Total FTEs (all)' = CALCULATE([FTEs], ALL('Main Data'))
+		formatString: #,0
+
+	/// CH43 FTE % to Total = Sum([# Equivalent FTEs]) / vTotalFTEs
+	measure 'FTE % to Total' = DIVIDE([FTEs], [Total FTEs (all)])
+		formatString: 0.0%
+
+	/// CH15 carrier label: if(count(distinct [Carrier Name])=1, [Carrier Name], 'Others')
+	measure 'Carrier Label' = IF(DISTINCTCOUNT('Main Data'[Carrier Name]) = 1, SELECTEDVALUE('Main Data'[Carrier Name]), "Others")
+
+	/// CH47 % of grand total: Sum([#DP]) / Sum(TOTAL [#DP]). QlikView TOTAL (no field
+	/// list) ignores the chart's dimensions; REMOVEFILTERS() is the closest DAX (see README note).
+	measure '% of Grand Total (DP)' = DIVIDE(SUM('Main Data'[# Departures Performed]), CALCULATE(SUM('Main Data'[# Departures Performed]), REMOVEFILTERS()))
+		formatString: 0.0%
+
+	/// CH47 % vs the Carrier's whole: Sum(TOTAL <[Carrier Group],[Carrier Name]> [#DP]).
+	/// Carrier Group lives in the 'Carrier Groups' dimension, so re-apply both keys after REMOVEFILTERS().
+	measure '% of Carrier (DP)' = DIVIDE(SUM('Main Data'[# Departures Performed]), CALCULATE(SUM('Main Data'[# Departures Performed]), REMOVEFILTERS(), VALUES('Carrier Groups'[Carrier Group]), VALUES('Main Data'[Carrier Name])))
+		formatString: 0.0%
+
+	/// CH47 % vs the Carrier's whole per year: Sum(TOTAL <[Carrier Group],[Carrier Name],Year> [#DP])
+	measure '% of Carrier per Year (DP)' = DIVIDE(SUM('Main Data'[# Departures Performed]), CALCULATE(SUM('Main Data'[# Departures Performed]), REMOVEFILTERS(), VALUES('Carrier Groups'[Carrier Group]), VALUES('Main Data'[Carrier Name]), VALUES('Master Calendar'[Year])))
+		formatString: 0.0%
+
+	/// CH48 interstate routes per carrier: Aggr(Count(DISTINCT [From - To State Code]), [Carrier Name])
+	measure 'Interstate Routes per Carrier' = CALCULATE(DISTINCTCOUNT('Main Data'[From - To State Code]))
+		formatString: #,0
+
+	/// CH48/CH52 # of carriers
+	measure '# of Carriers' = DISTINCTCOUNT('Main Data'[Carrier Name])
+		formatString: #,0
+
+	/// CH49/CH56 Avg Load Factor per Route
+	measure 'Avg Load Factor per Route' = AVERAGEX(VALUES('Main Data'[From - To Airport ID]), [Load Factor %])
+		formatString: 0.0%
+
+	partition 'Main Data' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SourceFolder & "\flight_data.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+				        {"# Departures Scheduled", Int64.Type},
+				        {"# Departures Performed", Int64.Type},
+				        {"# Payload", type number},
+				        {"Distance", type number},
+				        {"# Available Seats", Int64.Type},
+				        {"# Transported Passengers", Int64.Type},
+				        {"# Transported Freight", type number},
+				        {"# Transported Mail", type number},
+				        {"# Ramp-To-Ramp Time", type number},
+				        {"# Air Time", type number},
+				        {"Period", Int64.Type},
+				        {"# Full Time Employees", type number},
+				        {"# Part Time Employees", type number},
+				        {"# Total Employees", type number},
+				        {"# Equivalent FTEs", type number},
+				        {"%Airline ID", Int64.Type},
+				        {"%Carrier Group ID", Int64.Type},
+				        {"%Origin Airport ID", Int64.Type},
+				        {"%Origin Airport Market ID", Int64.Type},
+				        {"%Destination Airport ID", Int64.Type},
+				        {"%Destination Airport Market ID", Int64.Type},
+				        {"%Aircraft Type ID", Int64.Type},
+				        {"%Distance Group ID", Int64.Type}
+				    })
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,25 @@
+/// Dimension (2,185 rows). QlikView source: MS Access "Destination Airports"
+/// (Dimension Tables.mdb). Staged to CSV; alternative connector: Access.Database.
+table 'Destination Airports'
+
+	column '%Destination Airport ID'
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Destination Airport ID
+
+	column 'Destination Airport'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Destination Airport
+
+	partition 'Destination Airports' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SourceFolder & "\destination_airports.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"%Destination Airport ID", Int64.Type}})
+				in
+				    Typed

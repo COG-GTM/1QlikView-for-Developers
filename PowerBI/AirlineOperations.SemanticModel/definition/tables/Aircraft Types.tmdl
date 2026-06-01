@@ -1,0 +1,70 @@
+/// Dimension (180 rows). QlikView source: Aircraft CSVs (base/2010/group/manufacturers)
+/// combined into Aircraft Types. Staged to aircraft_types.csv.
+table 'Aircraft Types'
+
+	column '%Aircraft Type ID'
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Aircraft Type ID
+
+	column 'Aircraft Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Aircraft Name
+
+	column 'Aircraft Manufacturer'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Aircraft Manufacturer
+
+	column 'Aircraft Manufacturer Country'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Aircraft Manufacturer Country
+
+	column 'Aircraft Name Full'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Aircraft Name Full
+
+	column 'Aircraft Name Abbreviated'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Aircraft Name Abbreviated
+
+	column 'Aircraft Begin Date'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Aircraft Begin Date
+
+	column 'Aircraft End Date'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Aircraft End Date
+
+	column 'Aircraft Age Classification'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Aircraft Age Classification
+
+	column 'Aircraft Engine Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Aircraft Engine Type
+
+	column 'Aircraft Number Of Engines'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Aircraft Number Of Engines
+
+	partition 'Aircraft Types' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SourceFolder & "\aircraft_types.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"%Aircraft Type ID", Int64.Type}, {"Aircraft Begin Date", type datetime}, {"Aircraft End Date", type datetime}})
+				in
+				    Typed

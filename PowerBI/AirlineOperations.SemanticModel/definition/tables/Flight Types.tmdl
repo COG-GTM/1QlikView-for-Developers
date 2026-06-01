@@ -1,0 +1,24 @@
+/// Dimension (4 rows). QlikView source: Flight Types.qvd.
+/// Links to the fact on %Datasource ID (BTS T-100 data-source segment = flight type).
+table 'Flight Types'
+
+	column '%Datasource ID'
+		dataType: string
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Datasource ID
+
+	column 'Flight Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Flight Type
+
+	partition 'Flight Types' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SourceFolder & "\flight_types.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+				in
+				    Promoted

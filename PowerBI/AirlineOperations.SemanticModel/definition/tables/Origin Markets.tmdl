@@ -1,0 +1,24 @@
+/// Dimension (1,860 rows). QlikView source: Origin Markets.csv.
+table 'Origin Markets'
+
+	column '%Origin Airport Market ID'
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Origin Airport Market ID
+
+	column 'Origin Market'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Origin Market
+
+	partition 'Origin Markets' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SourceFolder & "\origin_markets.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"%Origin Airport Market ID", Int64.Type}})
+				in
+				    Typed

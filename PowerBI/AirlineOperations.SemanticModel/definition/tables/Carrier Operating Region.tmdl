@@ -1,0 +1,23 @@
+/// Dimension (8 rows). QlikView source: Carrier Operating Region.qvd.
+table 'Carrier Operating Region'
+
+	column '%Region Code'
+		dataType: string
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Region Code
+
+	column 'Carrier''s Operating Region'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Carrier's Operating Region
+
+	partition 'Carrier Operating Region' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SourceFolder & "\carrier_operating_region.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+				in
+				    Promoted

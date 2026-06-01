@@ -1,0 +1,24 @@
+/// Dimension (22 rows). QlikView source: Distance Groups.qvd.
+table 'Distance Groups'
+
+	column '%Distance Group ID'
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Distance Group ID
+
+	column 'Distance Interval'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Distance Interval
+
+	partition 'Distance Groups' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SourceFolder & "\distance_groups.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"%Distance Group ID", Int64.Type}})
+				in
+				    Typed

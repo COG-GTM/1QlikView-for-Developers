@@ -1,0 +1,47 @@
+/// Star-schema relationships. Each dimension is the "one" side (toColumn),
+/// 'Main Data' (the fact) is the "many" side (fromColumn). Single-direction filtering.
+/// Keys mirror the QlikView associative %-prefixed link fields.
+
+relationship rel_MainData_Airlines
+	fromColumn: 'Main Data'.'%Airline ID'
+	toColumn: Airlines.'%Airline ID'
+
+relationship rel_MainData_CarrierGroups
+	fromColumn: 'Main Data'.'%Carrier Group ID'
+	toColumn: 'Carrier Groups'.'%Carrier Group ID'
+
+relationship rel_MainData_CarrierOperatingRegion
+	fromColumn: 'Main Data'.'%Region Code'
+	toColumn: 'Carrier Operating Region'.'%Region Code'
+
+relationship rel_MainData_FlightTypes
+	fromColumn: 'Main Data'.'%Datasource ID'
+	toColumn: 'Flight Types'.'%Datasource ID'
+
+relationship rel_MainData_AircraftTypes
+	fromColumn: 'Main Data'.'%Aircraft Type ID'
+	toColumn: 'Aircraft Types'.'%Aircraft Type ID'
+
+relationship rel_MainData_DistanceGroups
+	fromColumn: 'Main Data'.'%Distance Group ID'
+	toColumn: 'Distance Groups'.'%Distance Group ID'
+
+relationship rel_MainData_OriginAirports
+	fromColumn: 'Main Data'.'%Origin Airport ID'
+	toColumn: 'Origin Airports'.'%Origin Airport ID'
+
+relationship rel_MainData_DestinationAirports
+	fromColumn: 'Main Data'.'%Destination Airport ID'
+	toColumn: 'Destination Airports'.'%Destination Airport ID'
+
+relationship rel_MainData_OriginMarkets
+	fromColumn: 'Main Data'.'%Origin Airport Market ID'
+	toColumn: 'Origin Markets'.'%Origin Airport Market ID'
+
+relationship rel_MainData_DestinationMarkets
+	fromColumn: 'Main Data'.'%Destination Airport Market ID'
+	toColumn: 'Destination Markets'.'%Destination Airport Market ID'
+
+relationship rel_MainData_MasterCalendar
+	fromColumn: 'Main Data'.Period
+	toColumn: 'Master Calendar'.Period

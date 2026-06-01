@@ -1,0 +1,24 @@
+/// Dimension (337 rows). QlikView source: Airlines.qvd.
+table Airlines
+
+	column '%Airline ID'
+		dataType: int64
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: %Airline ID
+
+	column Airline
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Airline
+
+	partition Airlines = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(SourceFolder & "\airlines.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"%Airline ID", Int64.Type}})
+				in
+				    Typed

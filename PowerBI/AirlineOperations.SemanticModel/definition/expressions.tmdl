@@ -1,0 +1,4 @@
+/// Folder that contains the CSV/Parquet exports of the QlikView source tables.
+/// QlikView QVDs and the MS Access .mdb have no native Power BI connector, so each
+/// source table must first be exported to <SourceFolder>\<table>.csv (see PowerBI/README.md).
+expression SourceFolder = "C:\Data\AirlineOperations\Exports" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
