@@ -36,6 +36,22 @@ For best understanding, a general knowledge of BI and its terminology is require
 Basic understanding of databases and SQL is preferred, but not compulsory for this
 book.
 
+## Getting started
+
+There is nothing to build: each chapter folder holds finished QlikView apps (`.qvw`) and the data they load.
+
+### Prerequisites
+* Windows with QlikView Desktop 12 or later (64-bit), or QlikView 11 (32-bit). The free Personal Edition is enough.
+* To reload the apps that read `Data Files/MDBs/Dimension Tables.mdb` (Chapters 4, 6–9, 11–12): their scripts connect with the 32-bit `Microsoft.Jet.OLEDB.4.0` provider, so reload with QlikView 11 32-bit, or tick **Force 32 Bit** in the Edit Script dialog.
+
+### Setup
+Clone or download the whole repository and keep its folder layout. The load scripts use relative paths such as `..\Data Files\MDBs\Dimension Tables.mdb`, so the `ChapterNN` folders must stay next to `Data Files` and `QVD`.
+
+### Usage
+1. Open a workbook, for example `Chapter03/Solution_Chapter 3_Airline Operations.qvw`, in QlikView Desktop. It opens with its data already loaded.
+2. To run the load script against the source files, use **File > Reload** (Ctrl+R). From Chapter 8 on, the airline scripts also expect include files (such as `config.qvs`) and folders from the book's common files bundle (see `README.txt`), and Chapters 13–15 still point at the author's original folder layout, so they only reload after you add those files or edit the paths.
+3. To browse an app without QlikView, read the `.extracted.md` sidecar next to it (see below).
+
 ## Extracted `.qvw` sidecars (`*.extracted.md`)
 
 The `.qvw` workbooks are proprietary QlikView binaries and are not directly readable or searchable in git. To make each app's structure browsable and indexable, every `.qvw` has a companion Markdown sidecar next to it named `<same-name>.extracted.md` (e.g. `Chapter11/Solution_Chapter 11_Airline Operations.extracted.md`).
